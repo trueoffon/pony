@@ -5,7 +5,10 @@ project(PonyBeatbreaker VERSION 0.1.0)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# Укажите путь к локальной копии JUCE или подключите через FetchContent
+if(APPLE)
+    set(CMAKE_OSX_DEPLOYMENT_TARGET "13.0" CACHE STRING "Minimum macOS target version" FORCE)
+endif()
+
 if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/JUCE/CMakeLists.txt")
     add_subdirectory(JUCE)
 else()
@@ -13,7 +16,7 @@ else()
     FetchContent_Declare(
         juce
         GIT_REPOSITORY https://github.com/juce-framework/JUCE.git
-        GIT_TAG 7.0.12
+        GIT_TAG 8.0.6
     )
     FetchContent_MakeAvailable(juce)
 endif()
@@ -25,7 +28,7 @@ juce_add_plugin(PonyBeatbreaker
     NEEDS_MIDI_OUTPUT FALSE
     IS_MIDI_EFFECT FALSE
     EDITOR_HAS_MINI_MAPPED_UI FALSE
-    COPY_PLUGIN_AFTER_BUILD TRUE
+    COPY_PLUGIN_AFTER_BUILD FALSE
     PLUGIN_MANUFACTURER_CODE Oclb
     PLUGIN_CODE Pbb3
     FORMATS VST3 Standalone
